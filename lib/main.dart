@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 
 void main() {
@@ -25,6 +27,12 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    debugPrint('${PlatformDispatcher.instance.displays.length}');
+    Display view = PlatformDispatcher.instance.displays.first;
+    debugPrint('w:${view.size.width}, h:${view.size.height}'); //physical pixels
+    debugPrint('${MediaQuery.of(context).size}'); // dpi
+    debugPrint('${MediaQuery.sizeOf(context)}'); // dpi
+
     return Scaffold(
       body: SafeArea(
         child: ListView(
